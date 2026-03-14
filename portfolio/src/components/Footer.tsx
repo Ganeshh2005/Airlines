@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import ScrollTrigger from 'gsap/ScrollTrigger';
+import { Code, Mail, Linkedin, Github } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,11 +62,55 @@ export default function Footer() {
                 </a>
             </div>
 
+            {/* Developer Contact */}
+            <div className="flex flex-col lg:flex-row justify-between items-center py-8 relative"
+                style={{ borderTop: '1px solid rgba(59, 130, 246, 0.15)' }}>
+                
+                {/* Left Side: Avatar and Name */}
+                <div className="flex items-center gap-5 w-full lg:w-auto justify-center lg:justify-start mb-6 lg:mb-0">
+                    <div className="w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300 interactable"
+                         style={{ borderColor: 'var(--accent-secondary)', color: 'var(--accent-secondary)' }}
+                         onMouseEnter={e => { (e.currentTarget as HTMLElement).style.background = 'var(--accent-secondary)'; (e.currentTarget as HTMLElement).style.color = 'var(--bg-dark)'; }}
+                         onMouseLeave={e => { (e.currentTarget as HTMLElement).style.background = 'transparent'; (e.currentTarget as HTMLElement).style.color = 'var(--accent-secondary)'; }}>
+                        <Code className="w-5 h-5" />
+                    </div>
+                    <div className="text-left">
+                        <h3 className="font-bold text-lg leading-tight uppercase tracking-wider" style={{ color: 'var(--accent-secondary)' }}>Developer Contact</h3>
+                        <p className="text-sm font-medium mt-1" style={{ color: 'var(--text-light)' }}>Ganesh Lagad</p>
+                    </div>
+                </div>
+
+                {/* Right Side: Links */}
+                <div className="flex flex-wrap justify-center items-center gap-6 md:gap-8 w-full lg:w-auto">
+                    <a href="mailto:ganeshlagad2005@gmail.com" 
+                       className="flex items-center gap-2 text-sm font-medium transition-colors duration-300 interactable"
+                       style={{ color: 'var(--text-light)' }}
+                       onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent-secondary)')}
+                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-light)')}>
+                        <Mail className="w-4 h-4" /> ganeshlagad2005@gmail.com
+                    </a>
+                    <a href="https://www.linkedin.com/in/ganesh-lagad/" target="_blank" rel="noopener noreferrer" 
+                       className="flex items-center gap-2 text-sm font-medium transition-colors duration-300 interactable"
+                       style={{ color: 'var(--text-light)' }}
+                       onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent-secondary)')}
+                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-light)')}>
+                        <Linkedin className="w-4 h-4" /> LinkedIn
+                    </a>
+                    <a href="https://github.com/Ganeshh2005" target="_blank" rel="noopener noreferrer" 
+                       className="flex items-center gap-2 text-sm font-medium transition-colors duration-300 interactable"
+                       style={{ color: 'var(--text-light)' }}
+                       onMouseEnter={e => (e.currentTarget.style.color = 'var(--accent-secondary)')}
+                       onMouseLeave={e => (e.currentTarget.style.color = 'var(--text-light)')}>
+                        <Github className="w-4 h-4" /> GitHub
+                    </a>
+                </div>
+            </div>
+
             {/* Bottom bar */}
             <div className="flex flex-col md:flex-row justify-between items-center pt-8 relative"
                 style={{ borderTop: '1px solid rgba(59, 130, 246, 0.15)' }}>
-                <div className="flex gap-8 mb-6 md:mb-0">
-                    {['Twitter', 'LinkedIn', 'Instagram', 'Facebook'].map(link => (
+                <div className="flex gap-8 mb-6 md:mb-0 hidden lg:flex">
+                    {['Twitter', 'Instagram', 'Facebook'].map(link => (
                         <a
                             key={link}
                             href="#"

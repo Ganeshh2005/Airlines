@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
-import Lenis from "@studio-freight/lenis";
+import Lenis from "lenis";
 import "./HeroSection.css"; // We'll move the vanilla CSS here
 
 gsap.registerPlugin(ScrollTrigger);
